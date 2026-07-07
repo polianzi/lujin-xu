@@ -31,8 +31,8 @@ export default function ReturnsRefunds() {
     else if (claim.historicalReturnRate > 0.10) score += 10;
 
     // 3. 语义理由偏重分析
-    const text = claim.reason;
-    if (text.includes('假') || text.includes('不想要') || text.includes('不喜欢')) {
+    const text = claim.reason || '';
+    if (text && (text.includes('假') || text.includes('不想要') || text.includes('不喜欢'))) {
       score += 15;
     }
 

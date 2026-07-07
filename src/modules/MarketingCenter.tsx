@@ -31,7 +31,7 @@ export default function MarketingCenter() {
   // 核心编译算法：营销引擎折扣堆叠编译器
   const compileDiscountStack = (price: number, activeCodes: string[]) => {
     // 找出目前生效的优惠券详情
-    const matchingCoupons = coupons.filter(c => activeCodes.includes(c.code));
+    const matchingCoupons = coupons.filter(c => activeCodes && activeCodes.includes(c.code));
     
     // 按照规则引擎优先级由高到低排序，如果优先级相同，则按力度从大到小
     const sortedCoupons = [...matchingCoupons].sort((a, b) => b.priority - a.priority);
@@ -88,10 +88,10 @@ export default function MarketingCenter() {
   };
 
   const toggleCouponInStack = (code: string) => {
-    if (activeCouponCodes.includes(code)) {
+    if (activeCouponCodes && activeCouponCodes.includes(code)) {
       setActiveCouponCodes(activeCouponCodes.filter(c => c !== code));
     } else {
-      setActiveCouponCodes([...activeCouponCodes, code]);
+      setActiveCouponCodes([...(activeCouponCodes || []), code]);
     }
   };
 
@@ -114,7 +114,7 @@ export default function MarketingCenter() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {coupons.map(coupon => {
-                const isActive = activeCouponCodes.includes(coupon.code);
+                const isActive = activeCouponCodes && activeCouponCodes.includes(coupon.code);
                 return (
                   <div 
                     key={coupon.id} 

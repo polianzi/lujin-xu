@@ -115,7 +115,7 @@ export default function OrderFulfillment() {
       if (o.id !== orderId) return o;
       
       // 安全阻断非法的状态跳转行为
-      if (!FSM_TRANSITIONS[o.currentState].includes(nextState)) {
+      if (!FSM_TRANSITIONS[o.currentState] || !FSM_TRANSITIONS[o.currentState].includes(nextState)) {
         return o;
       }
 
