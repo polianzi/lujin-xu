@@ -1,0 +1,6 @@
+{
+  "name": "电商后台智能管理引擎",
+  "description": "模块化、全功能、拥有核心业务引擎与状态流转算法的电商后台管理系统，包含10大核心业务模块。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
